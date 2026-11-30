@@ -99,9 +99,12 @@ st.divider()
 # ------------------------------------------------------------------
 def fig_nascimentos_por_mes(d):
     base = d.groupby(["mes_nascimento", "municipio"]).size().reset_index(name="nascimentos")
-    return px.bar(base, x="mes_nascimento", y="nascimentos", color="municipio",
-                  labels={"mes_nascimento": "Mês", "nascimentos": "Nascimentos",
-                          "municipio": "Município"})
+    fig = px.bar(base, x="mes_nascimento", y="nascimentos", color="municipio",
+                 labels={"mes_nascimento": "Mês", "nascimentos": "Nascimentos",
+                         "municipio": "Município"})
+    # Trata o mês como categoria (texto), não como data: evita eixo com horas
+    fig.update_xaxes(type="category")
+    return fig
 
 
 def fig_tipo_parto(d):
@@ -113,8 +116,10 @@ def fig_tipo_parto(d):
 
 
 def fig_idade_mae(d):
-    return px.histogram(d, x="idade_mae", nbins=30,
-                        labels={"idade_mae": "Idade da mãe (anos)"})
+    fig = px.histogram(d, x="idade_mae", nbins=30,
+                       labels={"idade_mae": "Idade da mãe (anos)"})
+    fig.update_yaxes(title_text="Nascimentos")
+    return fig
 
 
 def fig_escolaridade(d):
@@ -128,6 +133,7 @@ def fig_escolaridade(d):
 def fig_peso(d):
     fig = px.histogram(d, x="peso", nbins=40,
                        labels={"peso": "Peso ao nascer (g)"})
+    fig.update_yaxes(title_text="Nascimentos")
     fig.add_vline(x=2500, line_dash="dash", annotation_text="2.500 g")
     return fig
 
